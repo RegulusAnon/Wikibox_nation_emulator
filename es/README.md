@@ -4,9 +4,9 @@
 
 > **Powered by Patheon Team** — Desarrollado por Patheon Team
 
-▶ **Abrir la app (Español):** [https://USERNAME.github.io/wikibox-nation-emulator/es/](https://USERNAME.github.io/wikibox-nation-emulator/es/)
+▶ **Abrir la app (Español):** [https://regulusanon.github.io/Wikibox_nation_emulator/es/](https://regulusanon.github.io/Wikibox_nation_emulator/es/)
 
-Todas las versiones de idioma: [English](https://USERNAME.github.io/wikibox-nation-emulator/) · [Português](https://USERNAME.github.io/wikibox-nation-emulator/pt/) · [Español](https://USERNAME.github.io/wikibox-nation-emulator/es/) · [Français](https://USERNAME.github.io/wikibox-nation-emulator/fr/) · [Русский](https://USERNAME.github.io/wikibox-nation-emulator/ru/)
+Todas las versiones de idioma: [English](https://regulusanon.github.io/Wikibox_nation_emulator/) · [Português](https://regulusanon.github.io/Wikibox_nation_emulator/pt/) · [Español](https://regulusanon.github.io/Wikibox_nation_emulator/es/) · [Français](https://regulusanon.github.io/Wikibox_nation_emulator/fr/) · [Русский](https://regulusanon.github.io/Wikibox_nation_emulator/ru/)
 
 🌐 [English](../README.md) · [Português](../pt/README.md) · [Français](../fr/README.md) · [Русский](../ru/README.md)
 

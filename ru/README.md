@@ -4,9 +4,9 @@
 
 > **Powered by Patheon Team** — При поддержке Patheon Team
 
-▶ **Открыть приложение (Русский):** [https://USERNAME.github.io/wikibox-nation-emulator/ru/](https://USERNAME.github.io/wikibox-nation-emulator/ru/)
+▶ **Открыть приложение (Русский):** [https://regulusanon.github.io/Wikibox_nation_emulator/ru/](https://regulusanon.github.io/Wikibox_nation_emulator/ru/)
 
-Все языковые версии: [English](https://USERNAME.github.io/wikibox-nation-emulator/) · [Português](https://USERNAME.github.io/wikibox-nation-emulator/pt/) · [Español](https://USERNAME.github.io/wikibox-nation-emulator/es/) · [Français](https://USERNAME.github.io/wikibox-nation-emulator/fr/) · [Русский](https://USERNAME.github.io/wikibox-nation-emulator/ru/)
+Все языковые версии: [English](https://regulusanon.github.io/Wikibox_nation_emulator/) · [Português](https://regulusanon.github.io/Wikibox_nation_emulator/pt/) · [Español](https://regulusanon.github.io/Wikibox_nation_emulator/es/) · [Français](https://regulusanon.github.io/Wikibox_nation_emulator/fr/) · [Русский](https://regulusanon.github.io/Wikibox_nation_emulator/ru/)
 
 🌐 [English](../README.md) · [Português](../pt/README.md) · [Español](../es/README.md) · [Français](../fr/README.md)
 

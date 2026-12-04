@@ -22,9 +22,6 @@ Todas las versiones de idioma: [English](https://regulusanon.github.io/Wikibox_n
 - **Exportar**: PNG de la ficha, wikitexto (`{{Infobox country}}`), wikitexto de la página y HTML independiente.
 - **Guardar y cargar**: guardado automático en `localStorage`, más importación y exportación en JSON.
 
-## GitHub Pages
-
-Sube el repositorio a GitHub y ve a **Settings → Pages → Deploy from a branch → main → / (root)**. La versión en español está en `/es/`. El sitio es 100 % estático, sin servidor ni compilación.
 
 ## Créditos
 

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wikibox Nation Emulator</title>
+<meta name="description" content="Wikibox Nation Emulator (Wikibox Polity Emulator) — static editor for country, nation and polity infoboxes and full encyclopedia-style pages. Powered by Patheon Team.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%23f8f9fa' stroke='%2354595d' stroke-width='2'/%3E%3Cpath d='M27 4v14' stroke='%23202122' stroke-width='2'/%3E%3Cpath d='M27 4h9l-2.5 3 2.5 3h-9z' fill='%2336c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#e9eef6" stroke-width="1.8"/><ellipse cx="20" cy="20" rx="7.5" ry="17" fill="none" stroke="#e9eef6" stroke-width="1.3"/><path d="M3 20h34M6 11h28M6 29h28" stroke="#e9eef6" stroke-width="1.3" fill="none"/><path d="M27 4v14" stroke="#fff" stroke-width="1.6"/><path d="M27 4h9l-2.5 3 2.5 3h-9z" fill="#6f9bff"/></svg>
+    <div><b>Wikibox Nation Emulator</b><small data-i18n="appSub"></small></div>
+  </div>
+  <div class="tb-actions">
+    <span id="savestate"></span>
+    <select id="lang" aria-label="Language"></select>
+    <button class="tbtn" id="btn-new" data-i18n="btnNew"></button>
+    <button class="tbtn hide-md" id="btn-sample" data-i18n="btnSample"></button>
+    <button class="tbtn" id="btn-import" data-i18n="btnImport"></button>
+    <button class="tbtn" id="btn-json" data-i18n="btnExportJson"></button>
+    <div class="dd">
+      <button class="tbtn primary" id="btn-export"><span data-i18n="export"></span> ▾</button>
+      <div class="dd-menu" id="export-menu">
+        <button id="btn-png">🖼 <span data-i18n="btnPng"></span></button>
+        <button id="btn-wt">{{ }} <span data-i18n="btnWikitext"></span></button>
+        <button id="btn-wtp">📄 <span data-i18n="btnWikitextPage"></span></button>
+        <button id="btn-html">🌐 <span data-i18n="btnHtml"></span></button>
+      </div>
+    </div>
+    <input type="file" id="file-json" accept=".json,application/json" class="hidden">
+  </div>
+</header>
+<div class="pane-switch">
+  <button class="btn sel" data-pane="editor" data-i18n="editor"></button>
+  <button class="btn" data-pane="preview" data-i18n="preview"></button>
+</div>
+<main class="layout">
+  <aside class="editor">
+    <nav class="etabs" id="etabs"></nav>
+    <div id="epanel"></div>
+  </aside>
+  <div id="split" aria-hidden="true"></div>
+  <section class="preview">
+    <div class="pv-bar">
+      <span class="lbl" data-i18n="preview"></span>
+      <div class="seg">
+        <button data-mode="page" data-i18n="tPage"></button>
+        <button data-mode="infobox" data-i18n="vInfobox"></button>
+      </div>
+      <button class="btn sm" id="btn-narrow" title="Mobile">📱</button>
+    </div>
+    <div id="pv"></div>
+  </section>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-h">
+      <b>Wikitext</b>
+      <select id="m-kind">
+        <option value="infobox" data-i18n="btnWikitext"></option>
+        <option value="page" data-i18n="vArticle"></option>
+        <option value="demo" data-i18n="vDemo"></option>
+        <option value="econ" data-i18n="vEcon"></option>
+      </select>
+    </div>
+    <textarea id="m-text" spellcheck="false"></textarea>
+    <div class="modal-f">
+      <button class="btn" id="m-copy" data-i18n="copy"></button>
+      <button class="btn" id="m-dl" data-i18n="download"></button>
+      <button class="btn primary" id="m-close" data-i18n="close"></button>
+    </div>
+  </div>
+</div>
+<script src="../vendor/html2canvas.min.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/wikicss.js"></script>
+<script src="../assets/js/sample.js"></script>
+<script src="../assets/js/render.js"></script>
+<script src="../assets/js/wikitext.js"></script>
+<script src="../assets/js/editor.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

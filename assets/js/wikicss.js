@@ -1,0 +1,145 @@
+/* Wikibox Nation Emulator — styles of the emulated encyclopedia page and infobox.
+ * Kept in JS so the exact same CSS can be injected live AND embedded in HTML exports
+ * (works from file:// and GitHub Pages alike). Powered by Patheon Team */
+(function () {
+  'use strict';
+  var css = [
+    '.wne-wiki{--wl:#3366cc;--wlv:#795cb2;--bd:#a2a9b1;--bg2:#f8f9fa;--bg3:#eaecf0;color:#202122;background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Lato,"Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.6;}',
+    '.wne-wiki *{box-sizing:border-box}',
+    '.wne-wiki a,.wne-wiki .wl{color:var(--wl);text-decoration:none;cursor:pointer}',
+    '.wne-wiki a:hover,.wne-wiki .wl:hover{text-decoration:underline}',
+    '.wne-wiki a.new{color:#d73333}',
+    /* site header */
+    '.wne-wiki .w-header{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--bd)}',
+    '.wne-wiki .w-logo{display:flex;align-items:center;gap:10px;color:#202122}',
+    '.wne-wiki .w-logo svg{width:40px;height:40px}',
+    '.wne-wiki .w-logo b{font-family:"Linux Libertine","Georgia","Times",serif;font-weight:normal;font-size:20px;letter-spacing:.02em;display:block;line-height:1.1}',
+    '.wne-wiki .w-logo small{font-size:11px;color:#54595d;display:block}',
+    '.wne-wiki .w-search{margin-left:auto;flex:0 1 320px;border:1px solid var(--bd);border-radius:2px;padding:5px 9px;color:#72777d;font-size:13px;background:#fff}',
+    '.wne-wiki .w-body{padding:0 22px 26px;max-width:1100px;margin:0 auto}',
+    /* tabs */
+    '.wne-wiki .w-tabs{display:flex;justify-content:space-between;border-bottom:1px solid var(--bd);margin-top:6px;font-size:13px;flex-wrap:wrap}',
+    '.wne-wiki .w-tabs div{display:flex;gap:2px;flex-wrap:wrap}',
+    '.wne-wiki .w-tab{padding:6px 9px 5px;color:var(--wl);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;user-select:none;background:none;border-top:0;border-left:0;border-right:0;font:inherit}',
+    '.wne-wiki .w-tab.sel{color:#202122;border-bottom-color:#202122}',
+    '.wne-wiki .w-tab.dis{color:#72777d}',
+    /* headings */
+    '.wne-wiki h1.w-title{font-family:"Linux Libertine","Georgia","Times",serif;font-weight:normal;font-size:1.8em;line-height:1.3;margin:14px 0 0;padding:0 0 2px;border-bottom:1px solid var(--bd)}',
+    '.wne-wiki .w-tagline{font-size:12.3px;color:#54595d;margin:6px 0 10px}',
+    '.wne-wiki .w-content h2{font-family:"Linux Libertine","Georgia","Times",serif;font-weight:normal;font-size:1.5em;line-height:1.375;margin:1em 0 .25em;padding:0;border-bottom:1px solid var(--bd);overflow:hidden}',
+    '.wne-wiki .w-content h3{font-size:1.2em;font-weight:bold;line-height:1.6;margin:.3em 0 0;padding-top:.5em}',
+    '.wne-wiki .w-content h4{font-size:1em;font-weight:bold;margin:.3em 0 0;padding-top:.5em}',
+    '.wne-wiki .w-content p{margin:.5em 0}',
+    '.wne-wiki .w-content ul{margin:.3em 0 0 1.6em;padding:0;list-style:disc}',
+    '.wne-wiki .w-content ol{margin:.3em 0 0 3.2em;padding:0}',
+    '.wne-wiki .w-content li{margin-bottom:.1em}',
+    '.wne-wiki .w-content blockquote{border-left:4px solid #eaecf0;padding:8px 32px;margin:1em 0}',
+    '.wne-wiki .w-content img{max-width:100%}',
+    '.wne-wiki .hatnote{font-style:italic;padding-left:1.6em;margin-bottom:.5em}',
+    '.wne-wiki .clear{clear:both}',
+    /* toc */
+    '.wne-wiki .toc{display:table;border:1px solid var(--bd);background:var(--bg2);padding:7px;font-size:95%;margin:.6em 0}',
+    '.wne-wiki .toc .toctitle{text-align:center;font-weight:bold;margin-bottom:2px}',
+    '.wne-wiki .toc ul{list-style:none;margin:.3em 0 0 0!important;padding:0}',
+    '.wne-wiki .toc ul ul{margin-left:2em!important}',
+    '.wne-wiki .toc .tocnumber{color:#202122;padding-right:.5em}',
+    /* infobox */
+    '.wne-wiki .infobox{border:1px solid var(--bd);border-spacing:3px;background:var(--bg2);color:#202122;margin:.5em 0 1em 1em;padding:.2em;float:right;clear:right;font-size:88%;line-height:1.5em;width:22em;border-collapse:separate}',
+    '.wne-wiki .infobox td,.wne-wiki .infobox th{vertical-align:top;padding:.15em .25em;text-align:left}',
+    '.wne-wiki .infobox th.ib-label{font-weight:bold;width:42%}',
+    '.wne-wiki .infobox .ib-above{font-size:125%;font-weight:bold;text-align:center;line-height:1.25em;padding:.2em .3em .3em}',
+    '.wne-wiki .infobox .ib-native{display:block;font-size:84%;font-weight:normal;line-height:1.35;margin-top:.25em}',
+    '.wne-wiki .infobox .ib-images{text-align:center;padding:.4em 0 .2em}',
+    '.wne-wiki .infobox .ib-images .ib-sym{display:inline-block;vertical-align:middle;margin:0 .5em;text-align:center}',
+    '.wne-wiki .infobox .ib-images img{display:block;margin:0 auto;border:1px solid #c8ccd1;max-width:125px;max-height:90px}',
+    '.wne-wiki .infobox .ib-images .ib-flag img{width:125px;height:auto}',
+    '.wne-wiki .infobox .ib-images .ib-coa img{border:0;height:90px;width:auto;max-width:110px;max-height:none}',
+    '.wne-wiki .infobox .ib-images .ib-cap{font-size:95%;display:block;margin-top:.2em}',
+    '.wne-wiki .infobox .ib-center{text-align:center}',
+    '.wne-wiki .infobox .ib-anthem{text-align:center;padding:.3em .3em}',
+    '.wne-wiki .infobox .ib-map img{display:block;margin:.2em auto;width:250px;max-width:100%;height:auto}',
+    '.wne-wiki .infobox .ib-mapcap{font-size:94%;text-align:center;display:block}',
+    '.wne-wiki .infobox tr.ib-top>th,.wne-wiki .infobox tr.ib-top>td{border-top:1px solid var(--bd);padding-top:.3em}',
+    '.wne-wiki .infobox tr.ib-sub>th{font-weight:normal;padding-left:.8em}',
+    '.wne-wiki .infobox tr.ib-sub>th:before{content:"• ";font-weight:bold}',
+    '.wne-wiki .infobox tr.ib-sub>th.ib-label{font-weight:normal}',
+    '.wne-wiki .infobox .ib-header{text-align:center;font-weight:bold;padding:.25em .3em}',
+    '.wne-wiki .infobox .ib-coord{font-size:90%;display:block;color:var(--wl)}',
+    '.wne-wiki .infobox .ib-status{text-align:center;font-weight:bold;background:#fef6e7;border:1px solid #fc3;padding:.25em .3em}',
+    '.wne-wiki .infobox ul.plain,.wne-wiki ul.plain{list-style:none;margin:0!important;padding:0}',
+    '.wne-wiki .infobox .ib-notes{font-size:90%;border-top:1px solid var(--bd);padding-top:.3em}',
+    '.wne-wiki .infobox .ib-notes ol{list-style:lower-alpha;margin:0 0 0 1.6em!important;padding:0}',
+    '.wne-wiki .infobox .ib-succ td{font-size:95%}',
+    '.wne-wiki .infobox small,.wne-wiki .infobox .ib-rank{font-size:90%}',
+    '.wne-wiki .infobox .ib-boxtitle{text-align:center;font-weight:bold;padding:.25em .3em;background:#c9d6ec}',
+    /* side boxes (extra boxes in the article) */
+    '.wne-wiki .sidebox{width:20em;font-size:88%;margin:.5em 0 1em 1em;float:right;clear:right;border:1px solid var(--bd);background:var(--bg2);border-spacing:3px;padding:.2em;line-height:1.5em;border-collapse:separate}',
+    '.wne-wiki .sidebox th,.wne-wiki .sidebox td{vertical-align:top;text-align:left;padding:.15em .25em}',
+    /* footnote refs */
+    '.wne-wiki sup.fn{font-size:75%;line-height:1;white-space:nowrap;font-style:normal;font-weight:normal}',
+    '.wne-wiki .notelist ol{list-style:lower-alpha;font-size:90%}',
+    '.wne-wiki .notelist li:target{background:#eaf3ff}',
+    /* wikitable */
+    '.wne-wiki table.wikitable{background:var(--bg2);color:#202122;margin:1em 0;border:1px solid var(--bd);border-collapse:collapse}',
+    '.wne-wiki table.wikitable>*>tr>th,.wne-wiki table.wikitable>*>tr>td,.wne-wiki table.wikitable th,.wne-wiki table.wikitable td{border:1px solid var(--bd);padding:.2em .4em}',
+    '.wne-wiki table.wikitable th{background:var(--bg3);text-align:center}',
+    '.wne-wiki table.wikitable caption{font-weight:bold;padding:.2em}',
+    '.wne-wiki td.num{text-align:right;white-space:nowrap}',
+    /* thumbnails */
+    '.wne-wiki figure.thumb{margin:.5em 0 1.3em 1.4em;float:right;clear:right;border:1px solid #c8ccd1;background:var(--bg2);padding:3px;width:auto;max-width:300px}',
+    '.wne-wiki figure.thumb.tleft{float:left;clear:left;margin:.5em 1.4em 1.3em 0}',
+    '.wne-wiki figure.thumb.tcenter{float:none;margin:.5em auto 1.3em;display:table}',
+    '.wne-wiki figure.thumb img{display:block;max-width:100%;border:1px solid #c8ccd1;background:#fff}',
+    '.wne-wiki figure.thumb figcaption{font-size:88%;line-height:1.4em;padding:3px}',
+    /* bar box & pie */
+    '.wne-wiki .barbox{border:1px solid var(--bd);background:var(--bg2);padding:6px 10px;margin:.6em 0 1em;max-width:520px;font-size:90%}',
+    '.wne-wiki .barbox .bb-title{font-weight:bold;text-align:center;margin-bottom:4px}',
+    '.wne-wiki .barbox table{width:100%;border-collapse:collapse}',
+    '.wne-wiki .barbox td{padding:2px 4px;vertical-align:middle}',
+    '.wne-wiki .barbox td.bb-name{width:38%}',
+    '.wne-wiki .barbox .bb-track{background:#fff;border:1px solid #c8ccd1;height:12px}',
+    '.wne-wiki .barbox .bb-bar{height:100%}',
+    '.wne-wiki .barbox td.bb-pct{width:58px;text-align:right;white-space:nowrap}',
+    '.wne-wiki .piebox{display:flex;gap:16px;align-items:center;flex-wrap:wrap}',
+    '.wne-wiki .pie{width:170px;height:170px;border-radius:50%;border:1px solid var(--bd);flex:none}',
+    '.wne-wiki .legend{list-style:none!important;margin:0!important;padding:0;font-size:95%}',
+    '.wne-wiki .legend li{display:flex;align-items:center;gap:6px}',
+    '.wne-wiki .legend i{display:inline-block;width:12px;height:12px;border:1px solid #72777d;flex:none}',
+    /* timeline bar */
+    '.wne-wiki .htl{border:1px solid var(--bd);background:var(--bg2);margin:.8em 0 1em;padding:8px 10px 6px;overflow:hidden}',
+    '.wne-wiki .htl .htl-title{text-align:center;font-weight:bold;font-size:95%;margin-bottom:6px}',
+    '.wne-wiki .htl-track{display:flex;overflow-x:auto;position:relative;padding:4px 2px 2px}',
+    '.wne-wiki .htl-item{flex:1 0 110px;position:relative;text-align:center;padding:22px 6px 4px;font-size:85%;line-height:1.35}',
+    '.wne-wiki .htl-item:before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:#72777d}',
+    '.wne-wiki .htl-item:first-child:before{left:50%}',
+    '.wne-wiki .htl-item:last-child:before{right:50%}',
+    '.wne-wiki .htl-item:after{content:"";position:absolute;top:3px;left:50%;margin-left:-7px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #3366cc}',
+    '.wne-wiki .htl-date{font-weight:bold;display:block}',
+    '.wne-wiki .htl-desc{color:#54595d;display:block}',
+    /* navbox */
+    '.wne-wiki .navbox{border:1px solid var(--bd);width:100%;margin:1.2em 0 .5em;font-size:88%;clear:both;background:#fff;padding:2px}',
+    '.wne-wiki .navbox table{width:100%;border-spacing:0 2px;border-collapse:separate}',
+    '.wne-wiki .navbox .nb-title{background:#ccf;text-align:center;font-weight:bold;padding:.25em 1em;font-size:114%}',
+    '.wne-wiki .navbox .nb-group{background:#ddf;text-align:right;font-weight:bold;padding:.25em 1em;white-space:nowrap;width:1%}',
+    '.wne-wiki .navbox .nb-list{padding:.25em .5em;background:#fff}',
+    '.wne-wiki .navbox .nb-list.odd{background:#f7f7f7}',
+    '.wne-wiki .navbox .nb-list span+span:before{content:" · ";font-weight:bold}',
+    /* categories, reflist */
+    '.wne-wiki .catlinks{border:1px solid var(--bd);background:var(--bg2);padding:5px;margin-top:1em;clear:both;font-size:13px}',
+    '.wne-wiki .catlinks span+span:before{content:" | ";color:#202122}',
+    '.wne-wiki .w-footer{border-top:1px solid var(--bd);margin-top:20px;padding:10px 22px;font-size:11.5px;color:#54595d}',
+    '.wne-wiki pre.w-source{white-space:pre-wrap;word-break:break-word;font-family:Menlo,Consolas,"Liberation Mono",monospace;font-size:12.5px;background:var(--bg2);border:1px solid var(--bd);padding:10px;max-height:none}',
+    '.wne-wiki .w-msg{border:1px solid var(--bd);background:var(--bg2);padding:10px 14px;margin:12px 0}',
+    '.wne-wiki [contenteditable=true]{outline:1px dashed #36c;outline-offset:2px;background:#fbfdff;display:flow-root}',
+    /* responsive (mobile skin-like) */
+    '@media (max-width:720px){.wne-wiki .infobox,.wne-wiki .sidebox{float:none;margin:.5em auto 1em;width:100%!important}.wne-wiki figure.thumb{float:none;margin:.5em auto;max-width:100%}.wne-wiki .w-search{display:none}.wne-wiki .w-body{padding:0 12px 20px}}',
+    '.wne-wiki.narrow .infobox,.wne-wiki.narrow .sidebox{float:none;margin:.5em auto 1em;width:100%!important}',
+    '.wne-wiki.narrow figure.thumb{float:none;margin:.5em auto;max-width:100%}',
+    '.wne-wiki.narrow .w-search{display:none}'
+  ].join('\n');
+  window.WNE_WIKI_CSS = css;
+  var st = document.createElement('style');
+  st.id = 'wne-wiki-css';
+  st.textContent = css;
+  document.head.appendChild(st);
+})();

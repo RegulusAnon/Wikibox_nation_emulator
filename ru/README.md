@@ -22,10 +22,6 @@
 - **Экспорт**: PNG инфобокса, викитекст (`{{Infobox country}}`), викитекст страницы и автономный HTML.
 - **Сохранение**: автосохранение в `localStorage`, а также импорт и экспорт JSON.
 
-## GitHub Pages
-
-Загрузите репозиторий на GitHub, затем откройте **Settings → Pages → Deploy from a branch → main → / (root)**. Русская версия находится в `/ru/`. Сайт полностью статический: без сервера и без сборки.
-
 ## Благодарности
 
 Вдохновлено [Wikibox Military Editor](https://github.com/RegulusAnon/wikiboxmileditor). Использует [html2canvas](https://html2canvas.hertzen.com) (MIT). Это независимый эмулятор, не связанный ни с одной вики, энциклопедией или фондом.

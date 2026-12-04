@@ -22,10 +22,6 @@ Toutes les versions linguistiques: [English](https://regulusanon.github.io/Wikib
 - **Export** : PNG de l’infobox, wikicode (`{{Infobox country}}`), wikicode de la page et HTML autonome.
 - **Sauvegarde** : enregistrement automatique dans `localStorage`, plus import et export JSON.
 
-## GitHub Pages
-
-Publiez le dépôt sur GitHub, puis ouvrez **Settings → Pages → Deploy from a branch → main → / (root)**. La version française est dans `/fr/`. Le site est 100 % statique : aucun serveur, aucune compilation.
-
 ## Crédits
 
 Inspiré par [Wikibox Military Editor](https://github.com/RegulusAnon/wikiboxmileditor). Utilise [html2canvas](https://html2canvas.hertzen.com) (MIT). C’est un émulateur indépendant, sans lien avec aucun wiki, encyclopédie ou fondation.

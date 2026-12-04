@@ -26,12 +26,6 @@ Todas as versões de idioma: [English](https://regulusanon.github.io/Wikibox_nat
 - **Exportação**: PNG só da infobox, wikitext da infobox (`{{Infobox country}}`), wikitext do artigo, da demografia ou da economia, e HTML completo e independente da página.
 - **Salvar e carregar**: salvamento automático no `localStorage`, além de importação e exportação em JSON.
 
-## Como publicar no GitHub Pages
-
-1. Envie esta pasta para um repositório no GitHub.
-2. Em **Settings → Pages**, escolha **Deploy from a branch** → `main` → `/ (root)`.
-3. Acesse `https://regulusanon.github.io/Wikibox_nation_emulator/pt/`.
-
 O projeto é 100% estático: sem servidor e sem etapa de build. Também funciona abrindo `index.html` direto do disco.
 
 ## Dicas

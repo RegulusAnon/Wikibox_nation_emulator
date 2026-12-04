@@ -4,6 +4,10 @@
 
 > **Powered by Patheon Team** — При поддержке Patheon Team
 
+▶ **Открыть приложение (Русский):** [https://USERNAME.github.io/wikibox-nation-emulator/ru/](https://USERNAME.github.io/wikibox-nation-emulator/ru/)
+
+Все языковые версии: [English](https://USERNAME.github.io/wikibox-nation-emulator/) · [Português](https://USERNAME.github.io/wikibox-nation-emulator/pt/) · [Español](https://USERNAME.github.io/wikibox-nation-emulator/es/) · [Français](https://USERNAME.github.io/wikibox-nation-emulator/fr/) · [Русский](https://USERNAME.github.io/wikibox-nation-emulator/ru/)
+
 🌐 [English](../README.md) · [Português](../pt/README.md) · [Español](../es/README.md) · [Français](../fr/README.md)
 
 ## Возможности

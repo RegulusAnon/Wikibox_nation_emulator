@@ -4,6 +4,10 @@
 
 > **Powered by Patheon Team**
 
+▶ **Open the app (English):** [https://USERNAME.github.io/wikibox-nation-emulator/](https://USERNAME.github.io/wikibox-nation-emulator/)
+
+All language versions: [English](https://USERNAME.github.io/wikibox-nation-emulator/) · [Português](https://USERNAME.github.io/wikibox-nation-emulator/pt/) · [Español](https://USERNAME.github.io/wikibox-nation-emulator/es/) · [Français](https://USERNAME.github.io/wikibox-nation-emulator/fr/) · [Русский](https://USERNAME.github.io/wikibox-nation-emulator/ru/)
+
 🌐 **Translations:** [Português](pt/README.md) · [Español](es/README.md) · [Français](fr/README.md) · [Русский](ru/README.md)
 
 ---

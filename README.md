@@ -4,9 +4,9 @@
 
 > **Powered by Patheon Team**
 
-▶ **Open the app (English):** [https://USERNAME.github.io/wikibox-nation-emulator/](https://USERNAME.github.io/wikibox-nation-emulator/)
+▶ **Open the app (English):** [https://RegulusAnon.github.io/wikibox-nation-emulator/](https://RegulusAnon.github.io/wikibox-nation-emulator/)
 
-All language versions: [English](https://USERNAME.github.io/wikibox-nation-emulator/) · [Português](https://USERNAME.github.io/wikibox-nation-emulator/pt/) · [Español](https://USERNAME.github.io/wikibox-nation-emulator/es/) · [Français](https://USERNAME.github.io/wikibox-nation-emulator/fr/) · [Русский](https://USERNAME.github.io/wikibox-nation-emulator/ru/)
+All language versions: [English](https://RegulusAnon.github.io/wikibox-nation-emulator/) · [Português](https://RegulusAnon.github.io/wikibox-nation-emulator/pt/) · [Español](https://RegulusAnon.github.io/wikibox-nation-emulator/es/) · [Français](https://RegulusAnon.github.io/wikibox-nation-emulator/fr/) · [Русский](https://RegulusAnon.github.io/wikibox-nation-emulator/ru/)
 
 🌐 **Translations:** [Português](pt/README.md) · [Español](es/README.md) · [Français](fr/README.md) · [Русский](ru/README.md)
 
@@ -48,7 +48,7 @@ All language versions: [English](https://USERNAME.github.io/wikibox-nation-emula
 
 1. Fork or upload this repository to GitHub.
 2. Go to **Settings → Pages**, choose **Deploy from a branch**, then select `main` and `/ (root)`.
-3. Open `https://<your-user>.github.io/<repository>/`.
+3. Open `https://RegulusAnon.github.io/Wikibox_nation_emulator/`.
 
 There is no server and no build step: it is plain HTML, CSS and JavaScript. It also works when you open `index.html` straight from disk (`file://`), because every asset is local.
 
